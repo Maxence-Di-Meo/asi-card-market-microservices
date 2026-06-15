@@ -1,0 +1,56 @@
+services:
+  user_microservice:
+    build: ./UserMicroservice
+    container_name: user_microservice
+    ports:
+      - "8084:8080"
+    networks:
+      - microservicesnetwork
+  card_microservice:
+    build: ./CardMicroservice
+    container_name: card_microservice
+    ports:
+      - "8081:8080"
+    networks:
+      - microservicesnetwork
+
+  auth_microservice:
+    build: ./AuthMicroservice
+    container_name: auth_microservice
+    ports:
+      - "8083:8080"
+    networks:
+      - microservicesnetwork
+
+  room_microservice:
+    build: ./RoomMicroservice
+    container_name: room_microservice
+    ports:
+      - "8085:8080"
+    networks:
+      - microservicesnetwork
+
+  market_microservice:
+    build: ./MarketMicroservice
+    container_name: market_microservice
+    ports:
+      - "8082:8080"
+    networks:
+      - microservicesnetwork
+
+  reverse_proxy_microservice:
+    build: ./Apache
+    container_name: reverse_proxy_microservice
+    ports:
+      - 8000:80
+    networks:
+      - microservicesnetwork
+    depends_on:
+      - card_microservice
+      - user_microservice
+      - auth_microservice
+      - room_microservice
+
+networks:
+  microservicesnetwork:
+    driver: bridge
